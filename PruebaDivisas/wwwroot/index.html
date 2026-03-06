@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8">
+    <title>Conversor de Divisas</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .form {
+            width: 300px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        input, select, button {
+            padding: 8px;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #0078d7;
+            color: white;
+            border: none;
+        }
+
+        .resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="form">
+
+            <h2>Conversor de Divisas</h2>
+
+            <label>Moneda origen</label>
+            <select id="from"></select>
+
+            <label>Cantidad</label>
+            <input type="number" id="amount" value="1">
+
+            <label>Moneda destino</label>
+            <select id="to"></select>
+
+            <button onclick="convertir()">Convertir</button>
+
+            <div class="resultado" id="resultado"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let monedas = [];
+
+        // cargar monedas desde la API
+        fetch("/api/rates")
+            .then(r => r.json())
+            .then(data => {
+
+                monedas = data;
+
+                let from = document.getElementById("from");
+                let to = document.getElementById("to");
+
+                monedas.forEach(m => {
+
+                    let opt1 = document.createElement("option");
+                    opt1.value = m;
+                    opt1.text = m;
+
+                    let opt2 = document.createElement("option");
+                    opt2.value = m;
+                    opt2.text = m;
+
+                    from.appendChild(opt1);
+                    to.appendChild(opt2);
+
+                });
+
+            });
+
+        function convertir() {
+
+            let from = document.getElementById("from").value;
+            let to = document.getElementById("to").value;
+            let amount = document.getElementById("amount").value;
+
+            fetch("/api/convert?from=" + from + "&to=" + to + "&amount=" + amount)
+                .then(r => r.json())
+                .then(data => {
+
+                    document.getElementById("resultado").innerText =
+                        data.amount + " " + data.from + " = " + data.result + " " + data.to;
+
+                });
+
+        }
+
+    </script>
+
+</body>
+</html>

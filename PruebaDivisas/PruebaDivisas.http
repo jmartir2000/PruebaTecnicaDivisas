@@ -1,0 +1,13 @@
+@PruebaDivisas_HostAddress = http://localhost:5079
+
+GET {{PruebaDivisas_HostAddress}}/api/rates
+
+###
+
+GET {{PruebaDivisas_HostAddress}}/api/transactions
+
+###
+
+GET {{PruebaDivisas_HostAddress}}/api/products/T2006
+
+###
